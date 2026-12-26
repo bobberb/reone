@@ -1,0 +1,1 @@
+{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":1,"timestamp":1798322944,"nonce":"5xkLaCw+pqnmZrig5VCYDPaEaZE=","title":"Move fullscreen and stretch to Graphics and switch immediately","message":"Move controls, handle SDL transitions, persist settings, verify and publish.","files":null}]}
