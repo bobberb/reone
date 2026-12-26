@@ -1,1 +1,1 @@
-{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":3,"timestamp":1798323872,"nonce":"TPXM49oxcZtDE+Y+xskv4gDD1/k=","message":"Published 74f0284970c4e59fa798dde173ead56bdfa8e53e; 20 focused tests passed and SDL transitions verified at 1920x1200 with Xvfb/Openbox. Game assets unavailable for menu inspection.","files":null}]}
+{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":4,"timestamp":1798323873,"nonce":"9LyYjKcKRgRxuOEaXr6ZKBM0lv0=","status":2}]}
