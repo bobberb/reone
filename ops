@@ -1,1 +1,1 @@
-{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":3,"timestamp":1798318461,"nonce":"eyysOFJdnjrRCFc+UoyXXNQBpFM=","message":"Published 478f1d98358e99c148e03ba47f5703bb7be523cb; engine and shaders built, 7 options tests passed, offscreen startup reached game probe. No assets for visual check.","files":null}]}
+{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":4,"timestamp":1798318461,"nonce":"0h6HIym49yWJ5EwBNKq5o0akmbM=","status":2}]}
