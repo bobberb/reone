@@ -1,1 +1,1 @@
-{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":3,"timestamp":1798315551,"nonce":"G2jbSNFdgHQQbxt6eNlNF97SvXI=","message":"Published d9b0ec08405234fce2f869e01800efa85348e8c6; built engine and shader pack, six options tests passed. No local game assets for visual check.","files":null}]}
+{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":4,"timestamp":1798315551,"nonce":"65xC8nMNtj3S2nYkPdmRGjwIM7k=","status":2}]}
