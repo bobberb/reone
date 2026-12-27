@@ -1,0 +1,1 @@
+{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":1,"timestamp":1798346305,"nonce":"LN4FwZd5QneSPGR/av0qwtVXphY=","title":"Investigate black screen on remote terminal camera","message":"Trace conversation camera selection, visibility, rendering and tests; identify missing evidence or fix and publish.","files":null}]}
