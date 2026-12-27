@@ -1,1 +1,1 @@
-{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":3,"timestamp":1798345364,"nonce":"2USLp7k2mMY8sWfU/ZrAKyJuEGU=","message":"Published 3b989e12d5; built on x86_64-linux, confirmed remote --help, GUI preselection under Xvfb and sample mod validation. Empty game target correctly rejected; no K1CP installation attempted.","files":null}]}
+{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":4,"timestamp":1798345364,"nonce":"Ywj8qLHkII087BG1eC+DTGysQk4=","status":2}]}
