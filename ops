@@ -1,0 +1,1 @@
+{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":1,"timestamp":1798348431,"nonce":"rUqjtTY+xoIEZD1m6nu35EZF+/U=","title":"Submit confirmed popup alignment fix upstream","message":"Isolate c3d3d49cd6 on upstream master and publish PR with in-game confirmation.","files":null}]}
