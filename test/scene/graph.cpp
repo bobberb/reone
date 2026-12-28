@@ -274,6 +274,22 @@ struct PassFixture : GraphFixture {
 
 } // namespace
 
+TEST(SceneGraph, a_fully_self_illuminated_room_shadow_blends_by_texture_alpha) {
+    PassFixture fixture;
+    fixture.addBlendedTexture("shadow", 38.0f / 255.0f);
+    fixture.textures.at("shadow")->setPixelFormat(PixelFormat::DXT5);
+    auto &shadow = fixture.addModel("fan", ModelUsage::Room, "shadow");
+    auto *mesh = static_cast<MeshSceneNode *>(fixture.modelNodes.back()->findPart("fan_mesh"));
+    ASSERT_NE(nullptr, mesh);
+    mesh->setSelfIllumColor(glm::vec3(1.0f));
+
+    fixture.render();
+
+    using Draws = std::vector<std::pair<const Mesh *, MaterialType>>;
+    EXPECT_EQ((Draws {{&shadow, MaterialType::TransparentModel}}),
+              fixture.drawnBy(RenderPassName::OrderedBlendedGeometry));
+}
+
 TEST(SceneGraph, blended_meshes_that_write_depth_are_drawn_once_and_apart_from_the_other_transparent_geometry) {
     PassFixture fixture;
     auto &objectBlended = fixture.addModel("object_blended", ModelUsage::Placeable, "blended");

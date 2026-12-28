@@ -21,7 +21,6 @@
 
 #include "reone/graphics/context.h"
 #include "reone/graphics/di/services.h"
-#include "reone/graphics/lumautil.h"
 #include "reone/graphics/material.h"
 #include "reone/graphics/mesh.h"
 #include "reone/graphics/shaderregistry.h"
@@ -296,9 +295,7 @@ bool MeshSceneNode::isTransparent() const {
     if (_nodeTextures.envmap || _nodeTextures.bumpmap || _model.textureAlphaMasksReflection()) {
         return false;
     }
-    if ((1.0f - rgbToLuma(_selfIllumColor)) < 0.01f) {
-        return false;
-    }
+    // Self-illumination affects RGB, not opacity (e.g. Manaan's fan shadow).
     return hasAlphaChannel(_nodeTextures.diffuse->pixelFormat());
 }
 
