@@ -1,1 +1,1 @@
-{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":3,"timestamp":1798425192,"nonce":"xvuHGmdNCkFZwHp85HLXLKlk4Bg=","message":"b237db317f adds the missing dladdr dependency. Launcher and toolkit linked locally with --as-needed and explicit -ldl.","files":null}]}
+{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":4,"timestamp":1798425192,"nonce":"EdrTVbx9k4g7AU/ztKyfUWPUIdU=","status":2}]}
