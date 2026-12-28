@@ -1,1 +1,1 @@
-{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":1,"timestamp":1798420281,"nonce":"9O/gxY5Qrq2EcSj5oHbnQfC4Bdo=","title":"Implement PR 555 review","message":"Merge master; coordinate release and notices; cover tarball, GUI, native builds; fix launcher, version and XDG paths; verify.","files":null}]}
+{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":5,"timestamp":1798420453,"nonce":"fqrkaNv3KDRLtGD54UTQZAbC9Bk=","added":["type-task"],"removed":null}]}
