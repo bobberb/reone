@@ -228,6 +228,34 @@ TEST(MeshSceneNode, should_cull_aabb_mesh_despite_runtime_texture) {
     EXPECT_FALSE(fixture.meshNode("walkmesh_g").shouldRender());
 }
 
+TEST(MeshSceneNode, fully_lit_panels_stay_solid_without_soft_alpha_in_the_image) {
+    MeshFixture fixture;
+    fixture.addMesh(1, "panel", "some_texture");
+    fixture.build(ModelUsage::Room);
+    auto &mesh = fixture.meshNode("panel");
+    mesh.setSelfIllumColor(glm::vec3(1.0f));
+    fixture.texture->setAlphaMean(0.15f);
+
+    // An opaque texel. Only the padding uses the intermediate endpoint.
+    auto block = std::make_shared<ByteBuffer>(16, 0);
+    (*block)[0] = 93;
+    (*block)[1] = static_cast<char>(255);
+    (*block)[2] = 1;
+    fixture.texture->setPixels(1, 1, PixelFormat::DXT5, Texture::Layer {block});
+    EXPECT_FALSE(mesh.isTransparent());
+
+    auto pixels = std::make_shared<ByteBuffer>(8, 0);
+    (*pixels)[3] = static_cast<char>(255);
+    fixture.texture->setPixels(2, 1, PixelFormat::RGBA8, Texture::Layer {pixels});
+    EXPECT_FALSE(mesh.isTransparent());
+
+    (*pixels)[7] = 93;
+    fixture.texture->setPixels(2, 1, PixelFormat::RGBA8, Texture::Layer {pixels});
+    EXPECT_TRUE(mesh.isTransparent());
+    fixture.node->setTextureAlphaMasksReflection(true);
+    EXPECT_FALSE(mesh.isTransparent());
+}
+
 TEST(MeshSceneNode, should_blend_by_its_textures_alpha_unless_that_masks_a_reflection) {
     // given
     MeshFixture fixture;

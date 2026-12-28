@@ -276,9 +276,11 @@ struct PassFixture : GraphFixture {
 
 TEST(SceneGraph, a_fully_self_illuminated_room_shadow_blends_by_texture_alpha) {
     PassFixture fixture;
-    fixture.addBlendedTexture("shadow", 38.0f / 255.0f);
-    fixture.textures.at("shadow")->setPixelFormat(PixelFormat::DXT5);
-    auto &shadow = fixture.addModel("fan", ModelUsage::Room, "shadow");
+    auto pixels = std::make_shared<ByteBuffer>(16, 0);
+    (*pixels)[0] = 93;
+    (*pixels)[2] = 1; // First texel clear, remaining texels use alpha 93.
+    fixture.textures.at("blended")->setPixels(4, 4, PixelFormat::DXT5, Texture::Layer {pixels});
+    auto &shadow = fixture.addModel("fan", ModelUsage::Room, "blended");
     auto *mesh = static_cast<MeshSceneNode *>(fixture.modelNodes.back()->findPart("fan_mesh"));
     ASSERT_NE(nullptr, mesh);
     mesh->setSelfIllumColor(glm::vec3(1.0f));

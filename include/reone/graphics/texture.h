@@ -17,6 +17,8 @@
 
 #pragma once
 
+#include <optional>
+
 #include "reone/system/types.h"
 
 #include "attachment.h"
@@ -167,6 +169,8 @@ public:
     void setAlphaMean(float mean) { _alphaMean = mean; }
     /** Works the mean alpha out from the pixels of the first layer, where they are stored one byte a channel with alpha. */
     void setAlphaMeanFromPixels();
+    /** Whether a base-level texel has alpha strictly between clear and opaque. */
+    bool hasSoftAlpha() const;
     /**
      * The blending an image of the texture is drawn with: additive when its
      * TXI asks for it, normal otherwise.
@@ -184,7 +188,10 @@ public:
 
     void setType(TextureType type) { _type = type; }
     void setFeatures(Features features) { _features = std::move(features); }
-    void setPixelFormat(PixelFormat format) { _pixelFormat = format; }
+    void setPixelFormat(PixelFormat format) {
+        _pixelFormat = format;
+        _softAlpha.reset();
+    }
     void setAnisotropy(float anisotropy);
 
     // Cube map frames
@@ -229,6 +236,7 @@ private:
     std::vector<Layer> _layers; /**< either one for 2D textures, or six for cube maps */
     Features _features;
     float _alphaMean {1.0f};
+    mutable std::optional<bool> _softAlpha;
     /** A cube map's frames after this one (setCubeFrames). */
     std::vector<std::shared_ptr<Texture>> _cubeFrames;
 

@@ -19,6 +19,7 @@
 
 #include <algorithm>
 
+#include "reone/graphics/dxtutil.h"
 #include "reone/graphics/pixelutil.h"
 #include "reone/graphics/textureutil.h"
 #include "reone/graphics/uniforms.h"
@@ -348,7 +349,7 @@ void Texture::refreshCubeMapArray() {
 void Texture::clear(int w, int h, PixelFormat format, int numLayers, bool refresh) {
     _width = w;
     _height = h;
-    _pixelFormat = format;
+    setPixelFormat(format);
 
     _layers.clear();
     _layers.resize(numLayers);
@@ -374,6 +375,53 @@ void Texture::setAlphaMeanFromPixels() {
     _alphaMean = static_cast<float>(sum) / (255.0f * static_cast<float>(count));
 }
 
+static bool hasSoftAlphaPixels(const ByteBuffer &pixels, int width, int height, PixelFormat format) {
+    auto soft = [](uint8_t alpha) { return alpha != 0 && alpha != 255; };
+    if (format == PixelFormat::RGBA8 || format == PixelFormat::BGRA8) {
+        const size_t count = std::min(pixels.size() / 4, static_cast<size_t>(width) * height);
+        for (size_t i = 0; i < count; ++i) {
+            if (soft(pixels[4 * i + 3])) {
+                return true;
+            }
+        }
+    } else if (format == PixelFormat::DXT5) {
+        // Only selected alpha values count, not unused endpoints or padding
+        // outside the image. Decode one block at a time.
+        size_t offset = 0;
+        for (int y = 0; y < height; y += 4) {
+            for (int x = 0; x < width; x += 4) {
+                if (pixels.size() - offset < 16) {
+                    return false;
+                }
+                const auto *block = reinterpret_cast<const uint8_t *>(pixels.data() + offset);
+                offset += 16;
+                if (block[0] == 255 && block[1] == 255) {
+                    continue;
+                }
+                const int w = std::min(4, width - x);
+                const int h = std::min(4, height - y);
+                uint32_t texels[16];
+                decompressDXT5(w, h, block, texels);
+                if (std::any_of(texels, texels + w * h, soft)) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+bool Texture::hasSoftAlpha() const {
+    // Only fully self-lit meshes need this scan. Share it across draws and
+    // instances; the TPC/TXI mean used for sorting need not match the pixels.
+    if (!_softAlpha) {
+        _softAlpha = std::any_of(_layers.begin(), _layers.end(), [this](const Layer &layer) {
+            return layer.pixels && hasSoftAlphaPixels(*layer.pixels, _width, _height, _pixelFormat);
+        });
+    }
+    return *_softAlpha;
+}
+
 void Texture::setPixels(int w, int h, PixelFormat format, Layer layer, bool refresh) {
     setPixels(w, h, format, std::vector<Layer> {std::move(layer)}, refresh);
 }
@@ -384,7 +432,7 @@ void Texture::setPixels(int w, int h, PixelFormat format, std::vector<Layer> lay
     }
     _width = w;
     _height = h;
-    _pixelFormat = format;
+    setPixelFormat(format);
     _layers = std::move(layers);
 
     if (refresh) {
@@ -446,6 +494,7 @@ void Texture::flushGPUToCPU() {
     default:
         throw NotImplementedException(str(boost::format("Flushing texture of pixel format %d not implemented") % static_cast<int>(_pixelFormat)));
     }
+    _softAlpha.reset();
     layer.pixels->resize(bpp * _width * _height);
 
     glGetTexImage(GL_TEXTURE_2D, 0, getPixelFormatGL(_pixelFormat), getPixelTypeGL(_pixelFormat), &(*layer.pixels)[0]);
