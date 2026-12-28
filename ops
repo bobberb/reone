@@ -1,1 +1,1 @@
-{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":1,"timestamp":1798482527,"nonce":"zAsqsUWkF8VbH9LlaZGlr5q0MUg=","title":"Narrow self-lit alpha blending for #1024","message":"discovered-from: 9670897. Inspect sampled alpha, preserve opaque emissive surfaces, test classification.","files":null}]}
+{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":5,"timestamp":1798482562,"nonce":"VQBcOrkuxq2doY/n0mSL8YhqEak=","added":["type-bug"],"removed":null}]}
