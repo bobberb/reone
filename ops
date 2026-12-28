@@ -1,1 +1,1 @@
-{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":3,"timestamp":1798429028,"nonce":"aah4P62NklNyy4a2CywkYOB6zqE=","message":"5c7e033717: Nix sandbox CMake configure and generation passed.","files":null}]}
+{"author":{"id":"019c210ee75b61e072ae20c403377d88392d35e317cf31f7bf4a9a4c6e002f04"},"ops":[{"type":4,"timestamp":1798429028,"nonce":"HGCYZUBxPycibpNkwXuJNWPZMIU=","status":2}]}
